@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: mini-ecommerce-api
+
+  datasource:
+    url: jdbc:h2:mem:ecommerce;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    # data.sql viene eseguito DOPO che Hibernate ha creato lo schema
+    defer-datasource-initialization: true
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    # Chiave HMAC-SHA512 codificata in Base64 (>= 512 bit). In produzione va letta da variabile d'ambiente.
+    secret: ${JWT_SECRET:v2pblyzaMoYbcVhmwLXAKiM9NnN6oDtgolQXfi3OZneYL6LklByhDMursuXbkKn2GATJs7vl0bNZuapTRIM6/g==}
+    # Durata del token in millisecondi (1 ora)
+    expiration-ms: 3600000
+
+logging:
+  level:
+    org.elis.ecommerce: INFO
